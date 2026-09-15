@@ -25,4 +25,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, Integer> {
             @Param("productId") int productId,
             @Param("branchId") int branchId
     );
+    @Query("SELECT COUNT(i) FROM Inventory i " +
+       "WHERE i.availableStock <= i.reorderLevel")
+long countLowStockItems();
 }

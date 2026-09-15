@@ -50,4 +50,8 @@ public class SalesItemController {
     public String deleteSalesItem(@PathVariable int id) {
         return salesItemService.deleteSalesItem(id);
     }
+    @GetMapping("/best-selling")
+public List<Object[]> getBestSellingProducts() {
+    return salesItemService.getBestSellingProducts();
+}
 }

@@ -93,4 +93,7 @@ public class SalesItemService {
 
         return "Sales Item Not Found";
     }
+    public List<Object[]> getBestSellingProducts() {
+    return salesItemRepository.getBestSellingProducts();
+}
 }

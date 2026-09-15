@@ -1,5 +1,6 @@
 package com.storeflow.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -58,4 +59,15 @@ public class PurchaseService {
 
         return "Purchase Not Found";
     }
+    public BigDecimal getTotalPurchaseAmount() {
+
+    BigDecimal totalPurchase =
+            purchaseRepository.getTotalPurchaseAmount();
+
+    if (totalPurchase == null) {
+        return BigDecimal.ZERO;
+    }
+
+    return totalPurchase;
+}
 }

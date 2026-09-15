@@ -1,5 +1,6 @@
 package com.storeflow.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,4 +51,12 @@ public class PurchaseController {
     public String deletePurchase(@PathVariable int id) {
         return purchaseService.deletePurchase(id);
     }
+    // =========================
+// TOTAL PURCHASE AMOUNT
+// =========================
+@GetMapping("/total")
+public BigDecimal getTotalPurchaseAmount() {
+
+    return purchaseService.getTotalPurchaseAmount();
+}
 }

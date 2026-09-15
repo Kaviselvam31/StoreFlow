@@ -10,11 +10,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.storeflow.dto.BranchSalesResponse;
 import com.storeflow.entity.Sales;
 import com.storeflow.service.SalesService;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/sales")
@@ -90,4 +94,17 @@ public class SalesController {
 
         return salesService.getHighestSellingBranch();
     }
+    @GetMapping("/daily")
+public BigDecimal getDailySales(
+        @RequestParam LocalDate date) {
+
+    return salesService.getDailySales(date);
+}
+@GetMapping("/monthly")
+public BigDecimal getMonthlySales(
+        @RequestParam int year,
+        @RequestParam int month) {
+
+    return salesService.getMonthlySales(year, month);
+}
 }

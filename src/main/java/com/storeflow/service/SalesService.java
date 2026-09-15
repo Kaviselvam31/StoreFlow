@@ -1,5 +1,7 @@
 package com.storeflow.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -101,7 +103,7 @@ public class SalesService {
         return results.stream()
                 .map(row -> new BranchSalesResponse(
                         ((Number) row[0]).intValue(),
-                        (java.math.BigDecimal) row[1]
+                        (BigDecimal) row[1]
                 ))
                 .toList();
     }
@@ -120,4 +122,30 @@ public class SalesService {
 
         return results.get(0);
     }
+
+    // =========================
+    // DAILY SALES
+    // =========================
+    public BigDecimal getDailySales(LocalDate date) {
+
+        BigDecimal totalSales =
+                salesRepository.getDailySales(date);
+
+        if (totalSales == null) {
+            return BigDecimal.ZERO;
+        }
+
+        return totalSales;
+    }
+    public BigDecimal getMonthlySales(int year, int month) {
+
+    BigDecimal totalSales =
+            salesRepository.getMonthlySales(year, month);
+
+    if (totalSales == null) {
+        return BigDecimal.ZERO;
+    }
+
+    return totalSales;
+}
 }
