@@ -2,7 +2,18 @@ package com.storeflow.entity;
 
 import java.time.LocalDate;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "product")
@@ -12,35 +23,48 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int productId;
 
+    @NotBlank(message = "Product name is required")
+    @Size(max = 100, message = "Product name must not exceed 100 characters")
     @Column(nullable = false)
     private String productName;
 
+    @Size(max = 100, message = "Brand must not exceed 100 characters")
     private String brand;
 
+    @Positive(message = "Category ID must be greater than 0")
     private int categoryId;
 
+    @Positive(message = "Supplier ID must be greater than 0")
     private int supplierId;
 
+    @Size(max = 50, message = "Barcode must not exceed 50 characters")
     @Column(unique = true)
     private String barcode;
 
+    @PositiveOrZero(message = "MRP cannot be negative")
     private double mrp;
 
+    @PositiveOrZero(message = "Selling price cannot be negative")
     private double sellingPrice;
 
+    @PositiveOrZero(message = "Discount percentage cannot be negative")
+    @DecimalMax(value = "100.0", message = "Discount percentage cannot exceed 100")
     private double discountPercentage;
 
     private LocalDate manufactureDate;
 
     private LocalDate expiryDate;
 
+    @Size(max = 50, message = "Weight must not exceed 50 characters")
     private String weight;
 
+    @Size(max = 20, message = "Unit must not exceed 20 characters")
     private String unit;
 
+    @Size(max = 500, message = "Description must not exceed 500 characters")
     private String description;
 
-    // New field for Soft Delete
+    // Soft Delete
     private String status;
 
     public Product() {

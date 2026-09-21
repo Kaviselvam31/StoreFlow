@@ -1,26 +1,112 @@
 package com.storeflow.exception;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.stream.Collectors;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice
+@ControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(InsufficientStockException.class)
-    public ResponseEntity<Map<String, Object>> handleInsufficientStock(
-            InsufficientStockException ex) {
+    // =========================
+    // VALIDATION ERROR
+    // =========================
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidationException(
+            MethodArgumentNotValidException exception) {
 
-        Map<String, Object> response = new HashMap<>();
+        String message = exception.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error ->
+                        error.getField() + ": " + error.getDefaultMessage())
+                .collect(Collectors.joining(", "));
 
-        response.put("status", 400);
-        response.put("error", "Insufficient Stock");
-        response.put("message", ex.getMessage());
+        ErrorResponse errorResponse =
+                new ErrorResponse(
+                        HttpStatus.BAD_REQUEST.value(),
+                        message
+                );
 
-        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(
+                errorResponse,
+                HttpStatus.BAD_REQUEST
+        );
+    }
+
+    // =========================
+    // DATABASE CONSTRAINT ERROR
+    // =========================
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(
+            DataIntegrityViolationException exception) {
+
+        String message = "Database constraint violation";
+
+        if (exception.getMostSpecificCause() != null) {
+
+            String causeMessage =
+                    exception.getMostSpecificCause().getMessage();
+
+            if (causeMessage != null &&
+                    causeMessage.toLowerCase()
+                            .contains("duplicate")) {
+
+                message = "Duplicate value already exists";
+            }
+        }
+
+        ErrorResponse errorResponse =
+                new ErrorResponse(
+                        HttpStatus.CONFLICT.value(),
+                        message
+                );
+
+        return new ResponseEntity<>(
+                errorResponse,
+                HttpStatus.CONFLICT
+        );
+    }
+
+    // =========================
+    // RUNTIME ERROR
+    // =========================
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErrorResponse> handleRuntimeException(
+            RuntimeException exception) {
+
+        ErrorResponse errorResponse =
+                new ErrorResponse(
+                        HttpStatus.BAD_REQUEST.value(),
+                        exception.getMessage()
+                );
+
+        return new ResponseEntity<>(
+                errorResponse,
+                HttpStatus.BAD_REQUEST
+        );
+    }
+
+    // =========================
+    // GENERAL ERROR
+    // =========================
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleGeneralException(
+            Exception exception) {
+
+        ErrorResponse errorResponse =
+                new ErrorResponse(
+                        HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                        "An unexpected error occurred"
+                );
+
+        return new ResponseEntity<>(
+                errorResponse,
+                HttpStatus.INTERNAL_SERVER_ERROR
+        );
     }
 }
