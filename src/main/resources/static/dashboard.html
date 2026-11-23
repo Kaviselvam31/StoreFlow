@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>StoreFlow - Dashboard</title>
+
+   <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+         ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo-box small">
+                SF
+            </div>
+
+            <span>StoreFlow</span>
+
+        </div>
+
+        <nav>
+
+            <a
+                href="dashboard.html"
+                class="nav-link dashboard-link active">
+                Dashboard
+            </a>
+
+            <a
+                href="products.html"
+                class="nav-link">
+                Products
+            </a>
+
+            <a
+                href="inventory.html"
+                class="nav-link">
+                Inventory
+            </a>
+
+            <a
+                href="sales.html"
+                class="nav-link">
+                Sales
+            </a>
+
+            <a
+                href="purchases.html"
+                class="nav-link">
+                Purchases
+            </a>
+
+            <a
+                href="employees.html"
+                class="nav-link">
+                Employees
+            </a>
+
+            <a
+                href="attendance.html"
+                class="nav-link">
+                Attendance
+            </a>
+
+            <a
+                href="leave.html"
+                class="nav-link">
+                Leave
+            </a>
+
+        </nav>
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Welcome back. Here's your StoreFlow overview.
+                </p>
+
+            </div>
+
+            <div class="user-info">
+
+                <strong id="loggedUsername">
+                    Admin
+                </strong>
+
+                <span id="loggedRole">
+                    ADMIN
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             SALES / BUSINESS KPIs
+             ========================= -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <span>Total Sales</span>
+
+                <h2 id="totalSales">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>Total Purchases</span>
+
+                <h2 id="totalPurchases">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>Sales Difference</span>
+
+                <h2 id="salesDifference">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>Low Stock Items</span>
+
+                <h2 id="lowStockItems">
+                    0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             EMPLOYEE KPIs
+             ========================= -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <span>Total Employees</span>
+
+                <h2 id="totalEmployees">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>Present Today</span>
+
+                <h2 id="presentToday">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>Absent Today</span>
+
+                <h2 id="absentToday">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <span>On Leave Today</span>
+
+                <h2 id="onLeaveToday">
+                    0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             QUICK ACTIONS
+             ========================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Quick Access</h2>
+
+            </div>
+
+            <div class="quick-actions">
+
+                <a
+                    href="products.html"
+                    class="quick-action">
+
+                    <strong>
+                        Manage Products
+                    </strong>
+
+                    <span>
+                        Add and view products
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="inventory.html"
+                    class="quick-action">
+
+                    <strong>
+                        Check Inventory
+                    </strong>
+
+                    <span>
+                        Monitor stock levels
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="sales.html"
+                    class="quick-action">
+
+                    <strong>
+                        View Sales
+                    </strong>
+
+                    <span>
+                        Review sales transactions
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="leave.html"
+                    class="quick-action">
+
+                    <strong>
+                        Leave Management
+                    </strong>
+
+                    <span>
+                        Review employee leaves
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             BRANCH SALES
+             ========================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Branch-wise Sales</h2>
+
+                <a
+                    href="sales.html"
+                    class="btn-primary small-btn">
+                    View Sales
+                </a>
+
+            </div>
+
+            <div id="branchSalesTable"></div>
+
+        </section>
+
+
+        <!-- =========================
+             MONTHLY SALES
+             ========================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Monthly Sales</h2>
+
+                <div class="inline-form">
+
+                    <input
+                        type="number"
+                        id="reportYear"
+                        value="2026">
+
+                    <input
+                        type="number"
+                        id="reportMonth"
+                        value="9"
+                        min="1"
+                        max="12">
+
+                    <button
+                        class="btn-primary small-btn"
+                        onclick="loadMonthlySales()">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <h2 id="monthlySales">
+                ₹0.00
+            </h2>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/common.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

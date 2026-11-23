@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StoreFlow - Inventory</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo-box small">SF</div>
+            <span>StoreFlow</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html"
+               class="nav-link dashboard-link">
+                Dashboard
+            </a>
+
+            <a href="products.html"
+               class="nav-link">
+                Products
+            </a>
+
+            <a href="inventory.html"
+               class="nav-link active">
+                Inventory
+            </a>
+
+            <a href="sales.html"
+               class="nav-link">
+                Sales
+            </a>
+
+            <a href="purchases.html"
+               class="nav-link">
+                Purchases
+            </a>
+
+            <a href="employees.html"
+               class="nav-link">
+                Employees
+            </a>
+
+            <a href="attendance.html"
+               class="nav-link">
+                Attendance
+            </a>
+
+            <a href="leave.html"
+               class="nav-link">
+                Leave
+            </a>
+
+        </nav>
+
+        <button class="logout-btn"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Inventory</h1>
+                <p>Monitor branch stock</p>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>All Inventory</h2>
+
+                <button class="btn-primary small-btn"
+                        onclick="loadInventory()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="inventoryTable"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Low Stock</h2>
+
+                <button class="btn-danger small-btn"
+                        onclick="loadLowStock()">
+                    Check Low Stock
+                </button>
+
+            </div>
+
+            <div id="lowStockTable"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/inventory.js"></script>
+
+</body>
+</html>

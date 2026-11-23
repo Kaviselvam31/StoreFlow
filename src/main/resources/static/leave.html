@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StoreFlow - Leave</title>
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo-box small">SF</div>
+            <span>StoreFlow</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html"
+               class="nav-link dashboard-link">
+                Dashboard
+            </a>
+
+            <a href="products.html"
+               class="nav-link">
+                Products
+            </a>
+
+            <a href="inventory.html"
+               class="nav-link">
+                Inventory
+            </a>
+
+            <a href="sales.html"
+               class="nav-link">
+                Sales
+            </a>
+
+            <a href="purchases.html"
+               class="nav-link">
+                Purchases
+            </a>
+
+            <a href="employees.html"
+               class="nav-link">
+                Employees
+            </a>
+
+            <a href="attendance.html"
+               class="nav-link">
+                Attendance
+            </a>
+
+            <a href="leave.html"
+               class="nav-link active">
+                Leave
+            </a>
+
+        </nav>
+
+        <button class="logout-btn"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Leave Management</h1>
+                <p>Employee leave requests</p>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <h2>New Leave Request</h2>
+
+            <form id="leaveForm"
+                  class="form-grid">
+
+                <input id="employeeId"
+                       type="number"
+                       placeholder="Employee ID"
+                       required>
+
+                <select id="leaveType"
+                        required>
+
+                    <option value="">
+                        Select Leave Type
+                    </option>
+
+                    <option value="SICK">
+                        Sick
+                    </option>
+
+                    <option value="CASUAL">
+                        Casual
+                    </option>
+
+                    <option value="ANNUAL">
+                        Annual
+                    </option>
+
+                </select>
+
+                <input id="startDate"
+                       type="date"
+                       required>
+
+                <input id="endDate"
+                       type="date"
+                       required>
+
+                <input id="reason"
+                       placeholder="Reason"
+                       required>
+
+                <input id="leaveStatus"
+                       value="PENDING"
+                       readonly>
+
+                <button class="btn-primary"
+                        type="submit">
+                    Submit Leave
+                </button>
+
+            </form>
+
+            <p id="leaveMessage"
+               class="message"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Leave Requests</h2>
+
+                <button class="btn-primary small-btn"
+                        onclick="loadLeaves()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="leaveTable"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/leave.js"></script>
+
+</body>
+
+</html>
